@@ -245,14 +245,14 @@ function Dashboard() {
     <div className="dashboard">
       <div className="dashboard-container">
         <header className="dashboard-header">
-          <h1>👤 Welcome to Your Dashboard</h1>
+          <h1>Welcome to Your Dashboard</h1>
           <p>Track your fitness journey and achieve your goals</p>
         </header>
 
         {/* Fitness Goal Selection */}
         <section className="dashboard-section">
           <div className="section-header">
-            <h2>🎯 Select Your Fitness Goal</h2>
+            <h2>Select Your Fitness Goal</h2>
           </div>
           <div className="goal-options">
             {['Weight Loss', 'Muscle Gain', 'General Fitness'].map((goal) => (
@@ -284,7 +284,7 @@ function Dashboard() {
         {/* Diet & Calorie Tracker */}
         <section className="dashboard-section">
           <div className="section-header">
-            <h2>🍎 Diet & Calorie Tracker</h2>
+            <h2>Diet & Calorie Tracker</h2>
           </div>
           <div className="tracker-inputs">
             <div className="input-group">
@@ -346,7 +346,7 @@ function Dashboard() {
         {/* Progress Tracking */}
         <section className="dashboard-section">
           <div className="section-header">
-            <h2>📈 Progress Tracking</h2>
+            <h2>Progress Tracking</h2>
           </div>
           <div className="chart-container">
             <h3>Weight Progress (Last 6 Weeks)</h3>
@@ -375,7 +375,7 @@ function Dashboard() {
         {/* Workout Videos */}
         <section className="dashboard-section">
           <div className="section-header">
-            <h2>🎬 Workout Videos</h2>
+            <h2>Workout Videos</h2>
           </div>
           <div className="videos-grid">
             <div className="video-card">
@@ -383,7 +383,7 @@ function Dashboard() {
               <iframe
                 width="100%"
                 height="250"
-                src="https://www.youtube.com/embed/4RJ0s-9d8tM"
+                src="https://www.youtube.com/embed/UIPvIYsjfpo"
                 title="20 Min Full Body Workout"
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -396,7 +396,7 @@ function Dashboard() {
               <iframe
                 width="100%"
                 height="250"
-                src="https://www.youtube.com/embed/zcDwVXKQUkY"
+                src="https://www.youtube.com/embed/8ortypveAL0"
                 title="20 Min Cardio and Abs"
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -409,7 +409,7 @@ function Dashboard() {
               <iframe
                 width="100%"
                 height="250"
-                src="https://www.youtube.com/embed/g_tea8i_MKU"
+                src="https://www.youtube.com/embed/Wv24TIZcdGg"
                 title="Beginner Yoga"
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -423,7 +423,7 @@ function Dashboard() {
         {/* Trainer Interaction */}
         <section className="dashboard-section">
           <div className="section-header">
-            <h2>👨‍🏫 Trainer Interaction</h2>
+            <h2>Trainer Interaction</h2>
           </div>
           <div className="interaction-box">
             <div className="messages-container">
@@ -458,7 +458,7 @@ function Dashboard() {
         {/* Community Forum */}
         <section className="dashboard-section">
           <div className="section-header">
-            <h2>👥 Community Forum</h2>
+            <h2>Community Forum</h2>
           </div>
           <div className="community-box">
             <div className="post-input">
@@ -483,7 +483,7 @@ function Dashboard() {
                     className="like-btn"
                     onClick={() => handleLikePost(post.id)}
                   >
-                    👍 {post.likes} Likes
+                    {post.likes} Likes
                   </button>
                 </div>
               ))}

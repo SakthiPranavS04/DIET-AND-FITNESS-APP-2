@@ -7,7 +7,7 @@ function Footer() {
     <footer className="footer">
       <div className="footer-container">
         <div className="footer-content">
-          <h3>💪 Fitness and Wellness Portal</h3>
+          <h3>Fitness and Wellness Portal</h3>
           <p>Your centralized fitness management solution</p>
         </div>
         <div className="footer-info">
