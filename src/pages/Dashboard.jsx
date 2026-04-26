@@ -66,7 +66,7 @@ function Dashboard() {
   };
   const [trainerMessage, setTrainerMessage] = useState('');
   const [trainerMessages, setTrainerMessages] = useState([
-    { id: 1, text: 'Hello! Need help with your workout routine?', time: '10:30 AM' },
+    { id: 1, text: 'Hello! Need help with your workout routine? Ask me anything about fitness, nutrition, or workouts!', time: '10:30 AM', sender: 'ai' },
   ]);
   const [communityPost, setCommunityPost] = useState('');
   const [communityPosts, setCommunityPosts] = useState([
@@ -74,16 +74,82 @@ function Dashboard() {
     { id: 2, author: 'John', text: 'Does anyone have good meal prep ideas for weight loss?', likes: 8 },
     { id: 3, author: 'Emily', text: 'Yoga session this morning was incredible!', likes: 15 },
   ]);
+  const [isLoadingAI, setIsLoadingAI] = useState(false);
 
-  const handleSendTrainerMessage = () => {
+  const getAIResponse = async (userMessage) => {
+    try {
+      setIsLoadingAI(true);
+      
+      // Simulate API delay
+      await new Promise(resolve => setTimeout(resolve, 800));
+      
+      // Local fitness AI knowledge base
+      const lowerMessage = userMessage.toLowerCase();
+      
+      const fitnessResponses = {
+        weight: "To lose weight effectively, create a calorie deficit by consuming fewer calories than you burn. Aim for 300-500 calories below your maintenance level daily. Combine this with regular cardio (30 min, 5x/week) and strength training (3x/week). Stay consistent and patient—healthy weight loss is 1-2 kg per week.",
+        
+        workout: "For beginners, start with 3 days/week of mixed training: 20 min cardio (walking, cycling, swimming) + 20 min strength (bodyweight or light weights) + 10 min stretching. Rest days are crucial for recovery. Gradually increase intensity and frequency as you improve.",
+        
+        calories: "Your daily calorie needs depend on age, weight, and activity level. A general guideline: multiply your body weight (kg) by 30-35 for sedentary, 35-40 for moderate, or 40-45 for active lifestyle. Track consistently to find your maintenance level.",
+        
+        protein: "Aim for 1.6-2.2g of protein per kg of body weight daily for muscle building, or 1.2-1.6g for weight loss. Protein sources: chicken, fish, eggs, yogurt, legumes, tofu, and whey protein. Spread intake across meals for better absorption.",
+        
+        cardio: "Best cardio for weight loss: HIIT (High-Intensity Interval Training) for 20-30 min, or steady-state cardio (running, cycling, swimming) for 30-45 min. Do 3-5x per week. Mix both types for best results.",
+        
+        strength: "Strength training builds muscle, boosts metabolism, and improves tone. Focus on compound exercises (squats, deadlifts, bench press, rows). Do 3-4 sets of 8-12 reps. Train each muscle group 2x per week with adequate rest.",
+        
+        diet: "A balanced diet includes: 40% carbs, 30% protein, 30% fat. Eat whole foods—lean meats, vegetables, fruits, whole grains, nuts. Avoid sugary drinks and processed food. Meal prep on weekends to stay consistent.",
+        
+        motivation: "Stay motivated by: setting realistic goals, tracking progress, finding a workout buddy, celebrating small wins, and remembering your 'why'. Take progress photos and measurements—the scale doesn't show everything!",
+        
+        beginner: "Starting your fitness journey? Begin with 3 days/week of 45 min sessions: 15 min warm-up, 20 min moderate cardio, 10 min stretching. Add strength training gradually. Most importantly: consistency beats intensity. Build habits first, intensity later.",
+        
+        fat: "Healthy fat sources: olive oil, avocados, nuts, seeds, fatty fish (salmon). They're calorie-dense but essential for hormone production and satiety. Include 20-30% of calories from healthy fats.",
+      };
+      
+      // Find best matching response
+      let response = "Great question! Remember: fitness is a marathon, not a sprint. Stay consistent with your diet and workouts, and results will follow. What specific aspect would you like to know more about?";
+      
+      for (const [keyword, answer] of Object.entries(fitnessResponses)) {
+        if (lowerMessage.includes(keyword)) {
+          response = answer;
+          break;
+        }
+      }
+      
+      return response;
+    } catch (error) {
+      console.error('AI Response Error:', error);
+      return 'I encountered an issue. Please try again!';
+    } finally {
+      setIsLoadingAI(false);
+    }
+  };
+
+  const handleSendTrainerMessage = async () => {
     if (trainerMessage.trim()) {
-      const newMessage = {
+      // Add user message
+      const userMsg = {
         id: trainerMessages.length + 1,
         text: trainerMessage,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        sender: 'user'
       };
-      setTrainerMessages([...trainerMessages, newMessage]);
+      setTrainerMessages([...trainerMessages, userMsg]);
+      const messageToSend = trainerMessage;
       setTrainerMessage('');
+
+      // Get AI response
+      const aiResponseText = await getAIResponse(messageToSend);
+      
+      const aiMsg = {
+        id: trainerMessages.length + 2,
+        text: aiResponseText,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        sender: 'ai'
+      };
+      setTrainerMessages(prev => [...prev, aiMsg]);
     }
   };
 
@@ -362,11 +428,16 @@ function Dashboard() {
           <div className="interaction-box">
             <div className="messages-container">
               {trainerMessages.map((msg) => (
-                <div key={msg.id} className="message">
+                <div key={msg.id} className={`message ${msg.sender === 'user' ? 'user-message' : 'trainer-message'}`}>
                   <p>{msg.text}</p>
                   <span className="message-time">{msg.time}</span>
                 </div>
               ))}
+              {isLoadingAI && (
+                <div className="message trainer-message loading">
+                  <p>🤖 AI Trainer is thinking...</p>
+                </div>
+              )}
             </div>
             <div className="input-container">
               <input
@@ -374,9 +445,12 @@ function Dashboard() {
                 value={trainerMessage}
                 onChange={(e) => setTrainerMessage(e.target.value)}
                 placeholder="Ask your trainer a question..."
-                onKeyPress={(e) => e.key === 'Enter' && handleSendTrainerMessage()}
+                onKeyPress={(e) => e.key === 'Enter' && !isLoadingAI && handleSendTrainerMessage()}
+                disabled={isLoadingAI}
               />
-              <button onClick={handleSendTrainerMessage}>Send</button>
+              <button onClick={handleSendTrainerMessage} disabled={isLoadingAI}>
+                {isLoadingAI ? 'Loading...' : 'Send'}
+              </button>
             </div>
           </div>
         </section>
