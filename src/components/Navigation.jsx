@@ -25,7 +25,7 @@ function Navigation({ isAuthenticated, setIsAuthenticated }) {
     <nav className="navbar">
       <div className="navbar-container">
         <Link to="/" className="navbar-brand" onClick={closeMobileMenu}>
-          Fitness Portal
+          💪 Fitness Portal
         </Link>
         
         <div className="hamburger" onClick={toggleMobileMenu}>

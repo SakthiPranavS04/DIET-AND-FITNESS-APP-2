@@ -6,7 +6,11 @@ function Home({ isAuthenticated }) {
     <div className="home">
       <section className="hero">
         <div className="hero-content">
+<<<<<<< HEAD
           <h1>Welcome to Fitness and Wellness Portal</h1>
+=======
+          <h1>💪 Welcome to Fitness and Wellness Portal</h1>
+>>>>>>> gs
           <p className="tagline">Your Centralized Fitness Management Solution</p>
           <p className="description">
             Get complete control over your fitness journey. Track your diet, monitor progress,
@@ -29,32 +33,56 @@ function Home({ isAuthenticated }) {
         <h2>Key Features</h2>
         <div className="features-grid">
           <div className="feature-card">
+<<<<<<< HEAD
             <div className="feature-icon"></div>
+=======
+            <div className="feature-icon">🎯</div>
+>>>>>>> gs
             <h3>Set Your Goals</h3>
             <p>Choose from Weight Loss, Muscle Gain, or General Fitness and get personalized recommendations.</p>
           </div>
           <div className="feature-card">
+<<<<<<< HEAD
             <div className="feature-icon"></div>
+=======
+            <div className="feature-icon">🍎</div>
+>>>>>>> gs
             <h3>Track Diet & Calories</h3>
             <p>Monitor your daily calorie intake and nutrition with our easy-to-use tracking tool.</p>
           </div>
           <div className="feature-card">
+<<<<<<< HEAD
             <div className="feature-icon"></div>
+=======
+            <div className="feature-icon">📈</div>
+>>>>>>> gs
             <h3>Progress Tracking</h3>
             <p>Visualize your fitness progress with detailed charts and statistics over time.</p>
           </div>
           <div className="feature-card">
+<<<<<<< HEAD
             <div className="feature-icon"></div>
+=======
+            <div className="feature-icon">🎬</div>
+>>>>>>> gs
             <h3>Workout Videos</h3>
             <p>Access a curated collection of fitness videos to guide your workouts.</p>
           </div>
           <div className="feature-card">
+<<<<<<< HEAD
             <div className="feature-icon"></div>
+=======
+            <div className="feature-icon">👨‍🏫</div>
+>>>>>>> gs
             <h3>Trainer Support</h3>
             <p>Get expert advice from our trainers through the interaction section.</p>
           </div>
           <div className="feature-card">
+<<<<<<< HEAD
             <div className="feature-icon"></div>
+=======
+            <div className="feature-icon">👥</div>
+>>>>>>> gs
             <h3>Community Forum</h3>
             <p>Connect with other fitness enthusiasts and share your journey.</p>
           </div>

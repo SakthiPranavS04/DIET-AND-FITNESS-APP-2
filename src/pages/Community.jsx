@@ -7,7 +7,7 @@ function Community() {
     {
       id: 1,
       author: 'Marcus',
-      avatar: '',
+      avatar: '👨',
       title: 'Weight Loss Journey',
       text: 'Started my weight loss journey 3 months ago! Lost 8kg so far. Feeling amazing!',
       likes: 24,
@@ -17,7 +17,7 @@ function Community() {
     {
       id: 2,
       author: 'Sarah',
-      avatar: '',
+      avatar: '👩',
       title: 'Best Cardio Routine',
       text: 'Has anyone tried the HIIT cardio routine? Incredible results! My endurance improved significantly.',
       likes: 18,
@@ -27,7 +27,7 @@ function Community() {
     {
       id: 3,
       author: 'John',
-      avatar: '',
+      avatar: '👨',
       title: 'Meal Prep Tips',
       text: 'Just started meal prepping on Sundays. Saves so much time during the week!',
       likes: 32,
@@ -37,7 +37,7 @@ function Community() {
     {
       id: 4,
       author: 'Emily',
-      avatar: '',
+      avatar: '👩',
       title: 'Yoga Transformed My Life',
       text: 'Been doing yoga for 2 weeks and I already feel so much better, more flexible and relaxed!',
       likes: 28,
@@ -52,7 +52,7 @@ function Community() {
       const post = {
         id: posts.length + 1,
         author: 'You',
-        avatar: '',
+        avatar: '🙋',
         title: postTitle || 'New Post',
         text: newPost,
         likes: 0,
@@ -76,7 +76,7 @@ function Community() {
     <div className="community">
       <div className="community-container">
         <header className="community-header">
-          <h1>Community Forum</h1>
+          <h1>👥 Community Forum</h1>
           <p>Connect, share, and inspire with fellow fitness enthusiasts</p>
         </header>
 
